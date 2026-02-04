@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" content="width=device-width, initial-scale=1"/>
+  <title>Valentine Invite 💘</title>
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffe3ee;
+      --pink:#ff4d8d;
+      --pink2:#ff8fb7;
+      --ink:#2b2b2b;
+      --shadow: 0 22px 70px rgba(0,0,0,.18);
+      --soft: 0 12px 30px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(900px 600px at 20% 10%, #fff, transparent 60%),
+        radial-gradient(900px 600px at 80% 15%, #ffe9f2, transparent 60%),
+        radial-gradient(900px 600px at 40% 85%, #e9f7ff, transparent 60%),
+        linear-gradient(180deg, var(--bg1), #fff);
+      overflow:hidden;
+    }
+
+    /* floating hearts */
+    .hearts{ position:fixed; inset:0; pointer-events:none; }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.12));
+      opacity:0;
+    }
+    @keyframes floatUp{
+      0%   { transform: translateY(20vh) translateX(0) rotate(0deg); opacity:0; }
+      12%  { opacity:.95; }
+      100% { transform: translateY(-130vh) translateX(40px) rotate(22deg); opacity:0; }
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding: 28px 16px;
+    }
+
+    /* ===== Envelope ===== */
+    .envelope-wrap{
+      position:relative;
+      width: min(560px, 92vw);
+      height: min(380px, 64vw);
+      max-height: 420px;
+      cursor:pointer;
+      user-select:none;
+      transform: translateY(-8px);
+    }
+
+    .envelope{
+      position:absolute;
+      inset:0;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      background: linear-gradient(145deg, #ffd1e2, #ffb3cd);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.6);
+    }
+
+    /* envelope inner pocket */
+    .pocket{
+      position:absolute;
+      inset:0;
+      background: linear-gradient(160deg, #ff9fbe, #ff6fa3);
+      clip-path: polygon(0 35%, 50% 70%, 100% 35%, 100% 100%, 0 100%);
+      opacity:.9;
+    }
+
+    /* top flap */
+    .flap{
+      position:absolute;
+      inset:0;
+      background: linear-gradient(160deg, #ff7fb0, #ff4d8d);
+      clip-path: polygon(0 35%, 50% 0%, 100% 35%, 100% 35%, 0 35%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform .9s cubic-bezier(.2,.8,.2,1);
+      box-shadow: 0 10px 18px rgba(0,0,0,.10);
+    }
+
+    /* front triangle (bottom) */
+    .front{
+      position:absolute;
+      inset:0;
+      background: rgba(255,255,255,.22);
+      clip-path: polygon(0 35%, 50% 70%, 100% 35%, 50% 95%);
+      opacity:.8;
+      pointer-events:none;
+    }
+
+    /* cover text */
+    .cover-text{
+      position:absolute;
+      left:50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.6);
+      box-shadow: var(--soft);
+      font-weight: 800;
+      letter-spacing: .2px;
+      text-align:center;
+      font-size: clamp(16px, 2.6vw, 22px);
+    }
+
+    .tap-hint{
+      position:absolute;
+      left:50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      font-size: 12px;
+      opacity:.75;
+      background: rgba(255,255,255,.35);
+      border: 1px solid rgba(255,255,255,.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* ===== Letter ===== */
+    .letter{
+      position:absolute;
+      left:50%;
+      top: 55%;
+      transform: translate(-50%, -50%) translateY(60px);
+      width: 88%;
+      height: 82%;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      opacity:0;
+      transition: all .9s cubic-bezier(.2,.8,.2,1);
+      padding: 22px 18px 18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      pointer-events:none;
+    }
+
+    .letter::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 24px;
+      background: radial-gradient(600px 220px at 30% 0%, rgba(255,77,141,.16), transparent 70%);
+      pointer-events:none;
+    }
+
+    .q{
+      position:relative;
+      text-align:center;
+      padding-top: 6px;
+    }
+    .q h1{
+      margin:0;
+      font-size: clamp(22px, 4.2vw, 36px);
+      letter-spacing:-.02em;
+    }
+    .q p{
+      margin: 8px 0 0;
+      font-size: 13px;
+      opacity:.7;
+    }
+
+    .arena{
+      position:relative;
+      height: 120px;
+      margin-top: 12px;
+      border-radius: 18px;
+      border: 1px dashed rgba(0,0,0,.14);
+      background: rgba(255,255,255,.55);
+      overflow:hidden;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      font-weight: 900;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      position:absolute;
+      top: 40px;
+    }
+    button:active{ transform: scale(.98); }
+
+    #yes{
+      left: 18px;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:#fff;
+      box-shadow: 0 14px 28px rgba(255,77,141,.35);
+    }
+    #yes:hover{ filter: brightness(1.02); }
+
+    #no{
+      left: 170px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.12);
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+      transform: scale(1);
+      transform-origin: center;
+      white-space:nowrap;
+    }
+
+    .open .flap{ transform: rotateX(180deg); }
+    .open .letter{
+      opacity:1;
+      transform: translate(-50%, -50%) translateY(-55px);
+      pointer-events:auto;
+    }
+    .open .cover-text, .open .tap-hint{ opacity:0; transition: opacity .25s ease; }
+
+    /* ===== Modal ===== */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.35);
+      padding: 24px;
+    }
+    .overlay.show{ display:grid; }
+    .modal{
+      width: min(540px, 92vw);
+      background: rgba(255,255,255,.93);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 28px;
+      box-shadow: 0 28px 80px rgba(0,0,0,.24);
+      backdrop-filter: blur(12px);
+      padding: 26px;
+      text-align:center;
+    }
+    .modal h2{ margin: 8px 0 6px; font-size: 30px; }
+    .modal p{ margin: 0 0 18px; opacity:.8; line-height:1.5; }
+    .close{
+      position:static;
+      background: rgba(0,0,0,.06);
+      border:1px solid rgba(0,0,0,.10);
+      color:#333;
+      box-shadow:none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="envelope-wrap" id="envelopeWrap" aria-label="Envelope">
+      <div class="envelope" id="envelope">
+        <div class="pocket"></div>
+        <div class="front"></div>
+        <div class="flap"></div>
+
+        <div class="cover-text">To my darling 💌</div>
+        <div class="tap-hint">tap to open</div>
+
+        <div class="letter" id="letter">
+          <div class="q">
+            <h1>Will you be my valentine?</h1>
+            <p>Choose wisely… 😌</p>
+          </div>
+          <div class="arena" id="arena">
+            <button id="yes">Yes 💖</button>
+            <button id="no">No 🙃</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div style="font-size:46px;">🥰💘✨</div>
+      <h2>Yay!!!</h2>
+      <p>Best decision ever.<br>Now you owe me a cute date 🌙</p>
+      <button class="close" id="closeBtn">Okay 😳</button>
+  </div>
+</div>
+
+
+<script>
+  // ===== hearts =====
+  const heartsEl = document.getElementById("hearts");
+  const heartChars = ["💗","💖","💘","💕","💞","💓","🌸","✨","🫶"];
+  const HEART_COUNT = 26;
+
+  for (let i = 0; i < HEART_COUNT; i++) {
+    const s = document.createElement("span");
+    s.className = "heart";
+    s.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = (60 + Math.random() * 55) + "vh";
+    s.style.animationDuration = (6 + Math.random() * 7) + "s";
+    s.style.animationDelay = (Math.random() * 4) + "s";
+    s.style.fontSize = (16 + Math.random() * 22) + "px";
+    heartsEl.appendChild(s);
+  }
+
+  // ===== envelope open =====
+  const envelopeWrap = document.getElementById("envelopeWrap");
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+
+  function openEnvelope(){
+    envelopeWrap.classList.add("open");
+  }
+  envelopeWrap.addEventListener("click", openEnvelope);
+  envelopeWrap.addEventListener("keydown", (e)=>{
+    if (e.key === "Enter" || e.key === " ") openEnvelope();
+  });
+
+  // ===== No button: smaller + faster + escalating text =====
+  const arena = document.getElementById("arena");
+  const noBtn  = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+
+  const noTexts = ["No 🙃", "Are you sure?", "Really sure??", "Last chance 😭"];
+  let noStage = 0;
+  let scale = 1.0;
+  let speed = 1; // multiplier for how “jumpy” it is
+
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+  function moveNoButton(clientX, clientY){
+    const ar = arena.getBoundingClientRect();
+    const nb = noBtn.getBoundingClientRect();
+
+    const padding = 10;
+
+    // default random target
+    let x = Math.random() * (ar.width - nb.width - padding*2) + padding;
+    let y = Math.random() * (ar.height - nb.height - padding*2) + padding;
+
+    // if we have mouse coords, bias away from cursor
+    if (typeof clientX === "number" && typeof clientY === "number") {
+      const mx = clientX - ar.left;
+      const my = clientY - ar.top;
+
+      const pushX = (mx < ar.width/2) ? (ar.width * 0.22 * speed) : (-ar.width * 0.22 * speed);
+      const pushY = (my < ar.height/2) ? (ar.height * 0.16 * speed) : (-ar.height * 0.16 * speed);
+
+      x = clamp(x + pushX, padding, ar.width - nb.width - padding);
+      y = clamp(y + pushY, padding, ar.height - nb.height - padding);
+    }
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top  = y + "px";
+  }
+
+  function escalateNo(){
+    // stage increments until last text, then keep last text
+    if (noStage < noTexts.length - 1) noStage++;
+    noBtn.textContent = noTexts[noStage];
+
+    // shrink a bit each time (down to 0.55)
+    scale = Math.max(0.55, scale - 0.12);
+    noBtn.style.transform = `scale(${scale})`;
+
+    // speed up each time (cap)
+    speed = Math.min(2.6, speed + 0.45);
+  }
+
+  // Run away on hover/approach
+  noBtn.addEventListener("mouseenter", (e)=>{
+    escalateNo();
+    moveNoButton(e.clientX, e.clientY);
+  });
+  noBtn.addEventListener("mousemove", (e)=>{
+    moveNoButton(e.clientX, e.clientY);
+  });
+
+  // Touch devices
+  noBtn.addEventListener("touchstart", (e)=>{
+    const t = e.touches && e.touches[0];
+    escalateNo();
+    moveNoButton(t ? t.clientX : undefined, t ? t.clientY : undefined);
+    e.preventDefault();
+  }, { passive:false });
+
+  // If somehow clicked, still dodge + escalate
+  noBtn.addEventListener("click", (e)=>{
+    escalateNo();
+    moveNoButton(e.clientX, e.clientY);
+    e.preventDefault();
+  });
+
+  // ===== Yes modal =====
+  const overlay = document.getElementById("overlay");
+  const closeBtn = document.getElementById("closeBtn");
+
+  yesBtn.addEventListener("click", ()=>{
+    overlay.classList.add("show");
+  });
+  closeBtn.addEventListener("click", ()=>{
+    overlay.classList.remove("show");
+  });
+
+  // Keep No in bounds on resize
+  window.addEventListener("resize", ()=> moveNoButton());
+</script>
+</body>
+</html>
+
+
